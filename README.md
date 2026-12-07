@@ -201,6 +201,51 @@ from `main` and select `postgres`. This pulls the configured base and pushes
 only Postgres. After publishing, run **Test PostgreSQL service from Rust on FreeBSD**
 to check DNS, readiness, and an authenticated `SELECT 1` against the moving alias.
 
+## Runner labels
+
+Forgejo Actions jobs select an image with a `<toolchain>/<os>/<arch>` runner
+label. FreeBSD labels use `freebsd` as the OS; Linux labels use the distribution
+(`trixie`, `alpine`, or `noble`). Toolchains whose major version matters include
+it in the name, such as `node-24` or `openjdk-25`.
+
+```yaml
+jobs:
+  build:
+    runs-on: rust/freebsd/amd64
+```
+
+These labels are available on every repository and run the job in the listed
+image. Each label exists for both `amd64` and `arm64`.
+
+| Label | Image |
+| --- | --- |
+| `base/freebsd/<arch>` | `base:freebsd15.1-r2` |
+| `dotnet-10/freebsd/<arch>` | `dotnet:10-freebsd15.1-r1` |
+| `go/freebsd/<arch>` | `go:1-freebsd15.1-r1` |
+| `node-24/freebsd/<arch>` | `node:24-freebsd15.1-r1` |
+| `node-26/freebsd/<arch>` | `node:26-freebsd15.1-r1` |
+| `odin/freebsd/<arch>` | `odin:dev-2026-10-freebsd15.1-r1` |
+| `openjdk-25/freebsd/<arch>` | `openjdk:25-freebsd15.1-r1` |
+| `rust/freebsd/<arch>` | `rust:1-freebsd15.1-r1` |
+| `security/freebsd/<arch>` | `security:freebsd15.1-r1` |
+| `dotnet-10/alpine/<arch>` | `dotnet:10-alpine-r1` |
+| `dotnet-10/noble/<arch>` | `dotnet:10-noble-r1` |
+| `go/trixie/<arch>` | `go:1-trixie-r1` |
+| `node-24/alpine/<arch>` | `node:24-alpine-r1` |
+| `node-24/trixie/<arch>` | `node:24-trixie-r1` |
+| `node-26/alpine/<arch>` | `node:26-alpine-r1` |
+| `node-26/trixie/<arch>` | `node:26-trixie-r1` |
+| `odin/trixie/<arch>` | `odin:dev-2026-10-trixie-r1` |
+| `railway/trixie/<arch>` | `railway:trixie-r1` |
+| `rust/trixie/<arch>` | `rust:1-trixie-r1` |
+
+For an Alpine (musl) Rust or Go binary, build a static executable on the
+matching `rust/trixie/<arch>` or `go/trixie/<arch>` label as shown in
+[Linux images](#linux-images).
+
+The `image/freebsd/<arch>` and `image/debian/<arch>` labels run directly on the
+runner hosts and are reserved for this repository's publish workflows.
+
 ## Native application builds
 
 From the project directory in the corresponding FreeBSD image, use
