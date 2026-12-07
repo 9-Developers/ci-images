@@ -5,7 +5,7 @@ tool=${CONTAINER_TOOL:-podman}
 registry_tool=${REGISTRY_TOOL:-skopeo}
 registry=${REGISTRY:-git.9dev.tech}
 owner=${OWNER:-9-developers}
-source_url=https://git.9dev.tech/9-Developers/Docker-Images
+source_url=https://git.9dev.tech/9-Developers/ci-images
 architectures='amd64 arm64'
 platform_format='{{.Os}}/{{.Architecture}}'
 

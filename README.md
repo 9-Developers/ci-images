@@ -6,10 +6,10 @@
 9 Developers CI images.
 
 Canonical repository:
-[https://git.9dev.tech/9-Developers/Docker-Images][canonical-repo]
+[https://git.9dev.tech/9-Developers/ci-images][canonical-repo]
 
 Packages:
-[https://git.9dev.tech/9-Developers/Docker-Images/packages][packages]
+[https://git.9dev.tech/9-Developers/ci-images/packages][packages]
 
 ## Images
 
@@ -226,5 +226,5 @@ dotnet bin/Release/net10.0/MyApp.dll
 [link-discord]: https://discord.gg/KTgshSbEUU
 [badge-bsd-3]: https://img.shields.io/badge/License-BSD_3--Clause-89b4fa?labelColor=1e1e2e&logo=bsd&logoColor=white&style=flat
 [link-bsd-3]: https://opensource.org/license/bsd-3-clause
-[canonical-repo]: https://git.9dev.tech/9-Developers/Docker-Images
-[packages]: https://git.9dev.tech/9-Developers/Docker-Images/packages
+[canonical-repo]: https://git.9dev.tech/9-Developers/ci-images
+[packages]: https://git.9dev.tech/9-Developers/ci-images/packages

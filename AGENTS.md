@@ -57,7 +57,7 @@
 
 Read current release values from `Makefile` or `gmake tag-NAME`. Examples below use
 placeholders rather than tracking published revisions. Available published tags
-are listed at https://git.9dev.tech/9-Developers/Docker-Images/packages.
+are listed at https://git.9dev.tech/9-Developers/ci-images/packages.
 
 | Image | Release tag pattern | Moving alias |
 | --- | --- | --- |
@@ -131,7 +131,7 @@ release of the images with missing tags.
 
 ## Forgejo Actions setup
 
-1. Enable Actions and register the Kirrahe (FreeBSD/amd64) runner at the Docker-Images repository scope. Configure this mapping-style runner label:
+1. Enable Actions and register the Kirrahe (FreeBSD/amd64) runner at the ci-images repository scope. Configure this mapping-style runner label:
 
    ```yaml
    labels:

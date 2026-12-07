@@ -1,7 +1,7 @@
 ARG FREEBSD_BASE=ghcr.io/freebsd/freebsd-toolchain:15.1
 FROM ${FREEBSD_BASE}
 
-LABEL org.opencontainers.image.source="https://git.9dev.tech/9-Developers/Docker-Images"
+LABEL org.opencontainers.image.source="https://git.9dev.tech/9-Developers/ci-images"
 
 RUN mkdir -p /usr/local/etc/pkg/repos \
     && printf 'REPOS_DIR = ["/usr/local/etc/pkg/repos"];\n' >> /usr/local/etc/pkg.conf \
