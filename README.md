@@ -225,7 +225,7 @@ image. Each label exists for both `amd64` and `arm64`.
 | `dotnet-10/freebsd/<arch>` | `dotnet:10-freebsd15.1-r1` |
 | `go/freebsd/<arch>` | `go:1-freebsd15.1-r1` |
 | `node-24/freebsd/<arch>` | `node:24-freebsd15.1-r1` |
-| `node-26/freebsd/<arch>` | `node:26-freebsd15.1-r1` |
+| `node-26/freebsd/<arch>` | `node:26-freebsd15.1-r2` |
 | `odin/freebsd/<arch>` | `odin:dev-2026-10-freebsd15.1-r1` |
 | `openjdk-25/freebsd/<arch>` | `openjdk:25-freebsd15.1-r1` |
 | `rust/freebsd/<arch>` | `rust:1-freebsd15.1-r1` |
@@ -233,12 +233,12 @@ image. Each label exists for both `amd64` and `arm64`.
 | `dotnet-10/alpine/<arch>` | `dotnet:10-alpine-r1` |
 | `dotnet-10/noble/<arch>` | `dotnet:10-noble-r1` |
 | `go/trixie/<arch>` | `go:1-trixie-r1` |
-| `node-24/alpine/<arch>` | `node:24-alpine-r1` |
-| `node-24/trixie/<arch>` | `node:24-trixie-r1` |
-| `node-26/alpine/<arch>` | `node:26-alpine-r1` |
-| `node-26/trixie/<arch>` | `node:26-trixie-r1` |
+| `node-24/alpine/<arch>` | `node:24-alpine-r2` |
+| `node-24/trixie/<arch>` | `node:24-trixie-r2` |
+| `node-26/alpine/<arch>` | `node:26-alpine-r2` |
+| `node-26/trixie/<arch>` | `node:26-trixie-r2` |
 | `odin/trixie/<arch>` | `odin:dev-2026-10-trixie-r1` |
-| `railway/trixie/<arch>` | `railway:trixie-r2` |
+| `railway/trixie/<arch>` | `railway:trixie-r3` |
 | `rust/trixie/<arch>` | `rust:1-trixie-r1` |
 
 For an Alpine (musl) Rust or Go binary, build a static executable on the
