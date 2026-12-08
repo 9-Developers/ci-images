@@ -32,7 +32,7 @@ Packages:
 - `go:1-trixie`, `rust:1-trixie`: Debian toolchains with native glibc and same-architecture static musl builds
 - `node:24-trixie`, `node:24-alpine`, `node:26-trixie`, `node:26-alpine`: Node, npm, and Corepack on Debian or Alpine
 - `odin:dev-2026-10-trixie`: Odin and `odinfmt` on Debian
-- `railway:trixie`: Railway deployment image with Railway CLI, crane, `psql`, SQLx CLI, CMake, Tailwind CSS, Node 26, npm, Corepack, and rustup-managed Rust on Debian Trixie
+- `railway:trixie`: Railway deployment image with Railway CLI, crane, `psql`, SQLx CLI, CMake, Tailwind CSS, Node 26, npm, Corepack, Go, and rustup-managed Rust on Debian Trixie
 
 The Linux images include Git, Bash, curl, CA certificates, and Node 26
 at `/opt/node26/bin/node`. On Node 24 images the default `node` and `npm` use
@@ -155,6 +155,9 @@ Trixie build. To pin a release, choose a `trixie-r<revision>` tag from [Packages
 Node 26 is the default for both project scripts and Forgejo actions. Use a
 `rust-toolchain.toml` to select a Rust release; jobs installing extra toolchains
 need network access and write access to the rustup directories (root by default).
+Go 1.x is preinstalled for Go-based infrastructure as code. `GOTOOLCHAIN=local`
+keeps jobs on the image's Go release; a `go.mod` `toolchain` line does not
+download another version.
 
 The image includes `psql` and SQLx CLI 0.9.0 with PostgreSQL, Rustls, and
 `sqlx.toml` support. Use `sqlx migrate run` for migrations or `cargo sqlx prepare`

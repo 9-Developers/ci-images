@@ -1,8 +1,12 @@
+FROM docker.io/library/golang:1-trixie AS go
+
 FROM docker.io/library/node:26-trixie
 
 ENV RUSTUP_HOME=/usr/local/rustup \
     CARGO_HOME=/usr/local/cargo \
-    PATH=/usr/local/cargo/bin:$PATH
+    GOPATH=/go \
+    GOTOOLCHAIN=local \
+    PATH=/go/bin:/usr/local/go/bin:/usr/local/cargo/bin:$PATH
 
 COPY linux/install-ci.sh /tmp/install-ci.sh
 RUN mkdir -p /opt/node26/bin && ln -s /usr/local/bin/node /opt/node26/bin/node \
@@ -29,6 +33,18 @@ RUN set -eu; \
     rustc /tmp/smoke.rs -o /tmp/smoke; \
     /tmp/smoke; \
     rm /tmp/smoke /tmp/smoke.rs
+
+COPY --from=go /usr/local/go /usr/local/go
+COPY freebsd/go/smoke /tmp/go-smoke
+RUN set -eu; \
+    mkdir -p "$GOPATH"; \
+    go version; \
+    cd /tmp/go-smoke; \
+    go run ./pure; \
+    go run ./cgo; \
+    cd /; \
+    rm -rf /tmp/go-smoke; \
+    go clean -cache -modcache
 
 ARG SQLX_CLI_VERSION=0.9.0
 RUN cargo install --locked --version "=${SQLX_CLI_VERSION}" \
