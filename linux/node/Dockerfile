@@ -9,10 +9,17 @@ RUN mkdir -p /opt/node26/bin && ln -s /usr/local/bin/node /opt/node26/bin/node
 
 FROM node${NODE_MAJOR}
 ARG NODE_MAJOR
+# Node 25 and later no longer bundle Corepack.
+ARG COREPACK_VERSION=0.37.0
 COPY linux/install-ci.sh /tmp/install-ci.sh
 RUN if [ -f /etc/alpine-release ]; then set -- python3 build-base; else set -- python3 build-essential; fi \
     && sh /tmp/install-ci.sh "$@" && rm /tmp/install-ci.sh \
     && node -e 'if (process.versions.node.split(".")[0] !== process.argv[1]) process.exit(1)' "$NODE_MAJOR" \
-    && npm --version
+    && npm --version \
+    && if [ "$NODE_MAJOR" -ge 25 ]; then npm install --global "corepack@${COREPACK_VERSION}"; fi \
+    && corepack enable \
+    && npm cache clean --force \
+    && corepack --version \
+    && command -v pnpm && command -v yarn
 WORKDIR /workspace
 CMD ["bash"]

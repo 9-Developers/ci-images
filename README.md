@@ -18,8 +18,8 @@ Packages:
 - `base:freebsd15.1`: FreeBSD 15.1 image on the quarterly ports tree
 - `dotnet:10-freebsd15.1`: .NET 10 LTS toolchain
 - `go:1-freebsd15.1`: Go 1.x toolchain
-- `node:24-freebsd15.1`: Node 24 LTS and npm
-- `node:26-freebsd15.1`: Node 26 and npm
+- `node:24-freebsd15.1`: Node 24 LTS, npm, and Corepack
+- `node:26-freebsd15.1`: Node 26, npm, and Corepack
 - `odin:dev-2026-10-freebsd15.1`: Odin `dev-2026-10` and `odinfmt`
 - `openjdk:25-freebsd15.1`: OpenJDK 25 LTS
 - `postgres:18-freebsd15.1`: PostgreSQL 18 database service for integration tests
@@ -30,9 +30,9 @@ Packages:
 
 - `dotnet:10-noble`, `dotnet:10-alpine`: .NET 10 SDK on Ubuntu (glibc) or Alpine (musl)
 - `go:1-trixie`, `rust:1-trixie`: Debian toolchains with native glibc and same-architecture static musl builds
-- `node:24-trixie`, `node:24-alpine`, `node:26-trixie`, `node:26-alpine`: Node and npm on Debian or Alpine
+- `node:24-trixie`, `node:24-alpine`, `node:26-trixie`, `node:26-alpine`: Node, npm, and Corepack on Debian or Alpine
 - `odin:dev-2026-10-trixie`: Odin and `odinfmt` on Debian
-- `railway:trixie`: Railway deployment image with Railway CLI, crane, `psql`, SQLx CLI, CMake, Tailwind CSS, Node 26, npm, and rustup-managed Rust on Debian Trixie
+- `railway:trixie`: Railway deployment image with Railway CLI, crane, `psql`, SQLx CLI, CMake, Tailwind CSS, Node 26, npm, Corepack, and rustup-managed Rust on Debian Trixie
 
 The Linux images include Git, Bash, curl, CA certificates, and Node 26
 at `/opt/node26/bin/node`. On Node 24 images the default `node` and `npm` use

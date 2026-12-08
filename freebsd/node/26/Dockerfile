@@ -6,7 +6,7 @@ ENV HOME=/root
 
 # Install FreeBSD packages
 RUN pkg update \
-    && pkg install -y npm-node26 \
+    && pkg install -y npm-node26 corepack \
     && corepack enable \
     && pkg clean -ay
 
@@ -14,7 +14,9 @@ RUN pkg update \
 RUN bash --version \
     && git --version \
     && node --version | grep '^v26\.' \
-    && npm --version
+    && npm --version \
+    && corepack --version \
+    && command -v pnpm && command -v yarn
 
 RUN pkg query '%n-%v' | sort > /usr/local/share/ci-packages.txt
 

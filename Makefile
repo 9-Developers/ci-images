@@ -22,7 +22,7 @@ node24_REPO = node
 node24_TAG = 24-$(FREEBSD_TAG)-r$(NODE24_REVISION)
 node24_CONTEXT = freebsd/node/24
 
-NODE26_REVISION ?= 1
+NODE26_REVISION ?= 2
 node26_REPO = node
 node26_TAG = 26-$(FREEBSD_TAG)-r$(NODE26_REVISION)
 node26_CONTEXT = freebsd/node/26
@@ -70,22 +70,22 @@ $(eval $(call linux_image,dotnet-alpine,dotnet,10,alpine,DOTNET_ALPINE_REVISION,
 GO_TRIXIE_REVISION ?= 1
 $(eval $(call linux_image,go-trixie,go,1,trixie,GO_TRIXIE_REVISION))
 
-NODE24_TRIXIE_REVISION ?= 1
+NODE24_TRIXIE_REVISION ?= 2
 $(eval $(call linux_image,node24-trixie,node,24,trixie,NODE24_TRIXIE_REVISION,NODE_MAJOR=24 NODE_DISTRO=trixie))
 
-NODE24_ALPINE_REVISION ?= 1
+NODE24_ALPINE_REVISION ?= 2
 $(eval $(call linux_image,node24-alpine,node,24,alpine,NODE24_ALPINE_REVISION,NODE_MAJOR=24 NODE_DISTRO=alpine3.24))
 
-NODE26_TRIXIE_REVISION ?= 1
+NODE26_TRIXIE_REVISION ?= 2
 $(eval $(call linux_image,node26-trixie,node,26,trixie,NODE26_TRIXIE_REVISION,NODE_MAJOR=26 NODE_DISTRO=trixie))
 
-NODE26_ALPINE_REVISION ?= 1
+NODE26_ALPINE_REVISION ?= 2
 $(eval $(call linux_image,node26-alpine,node,26,alpine,NODE26_ALPINE_REVISION,NODE_MAJOR=26 NODE_DISTRO=alpine3.24))
 
 ODIN_TRIXIE_REVISION ?= 1
 $(eval $(call linux_image,odin-trixie,odin,$(ODIN_VERSION),trixie,ODIN_TRIXIE_REVISION,$(odin_BUILD_ARGS)))
 
-RAILWAY_REVISION ?= 2
+RAILWAY_REVISION ?= 3
 $(eval $(call linux_image,railway,railway,,trixie,RAILWAY_REVISION))
 
 RUST_TRIXIE_REVISION ?= 1

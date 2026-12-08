@@ -12,6 +12,14 @@ RUN mkdir -p /opt/node26/bin && ln -s /usr/local/bin/node /opt/node26/bin/node \
     && psql --version \
     && cmake --version
 
+# Node 25 and later no longer bundle Corepack.
+ARG COREPACK_VERSION=0.37.0
+RUN npm install --global "corepack@${COREPACK_VERSION}" \
+    && corepack enable \
+    && npm cache clean --force \
+    && corepack --version \
+    && command -v pnpm && command -v yarn
+
 RUN set -eu; \
     curl --proto '=https' --tlsv1.2 -fsS https://sh.rustup.rs -o /tmp/rustup-init.sh; \
     sh /tmp/rustup-init.sh -y --no-modify-path --profile minimal --default-toolchain stable; \
