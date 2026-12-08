@@ -32,7 +32,7 @@ Packages:
 - `go:1-trixie`, `rust:1-trixie`: Debian toolchains with native glibc and same-architecture static musl builds
 - `node:24-trixie`, `node:24-alpine`, `node:26-trixie`, `node:26-alpine`: Node and npm on Debian or Alpine
 - `odin:dev-2026-10-trixie`: Odin and `odinfmt` on Debian
-- `railway:trixie`: Railway deployment image with Railway CLI, crane, `psql`, SQLx CLI, Tailwind CSS, Node 26, npm, and rustup-managed Rust on Debian Trixie
+- `railway:trixie`: Railway deployment image with Railway CLI, crane, `psql`, SQLx CLI, CMake, Tailwind CSS, Node 26, npm, and rustup-managed Rust on Debian Trixie
 
 The Linux images include Git, Bash, curl, CA certificates, and Node 26
 at `/opt/node26/bin/node`. On Node 24 images the default `node` and `npm` use
@@ -156,9 +156,11 @@ Node 26 is the default for both project scripts and Forgejo actions. Use a
 `rust-toolchain.toml` to select a Rust release; jobs installing extra toolchains
 need network access and write access to the rustup directories (root by default).
 
-The image includes `psql` and SQLx CLI 0.8.6 with PostgreSQL and Rustls support.
-Use `sqlx migrate run` for migrations or `cargo sqlx prepare` to generate offline
-query metadata. Supply `DATABASE_URL` at job runtime.
+The image includes `psql` and SQLx CLI 0.9.0 with PostgreSQL, Rustls, and
+`sqlx.toml` support. Use `sqlx migrate run` for migrations or `cargo sqlx prepare`
+to generate offline query metadata. Supply `DATABASE_URL` at job runtime.
+Native Rust builds can use `pkg-config`, OpenSSL headers, CMake, and the OpenSSH
+client and agent.
 
 The standalone `tailwindcss` CLI can
 compile stylesheets containing `@import "tailwindcss";` without a project-local
@@ -236,7 +238,7 @@ image. Each label exists for both `amd64` and `arm64`.
 | `node-26/alpine/<arch>` | `node:26-alpine-r1` |
 | `node-26/trixie/<arch>` | `node:26-trixie-r1` |
 | `odin/trixie/<arch>` | `odin:dev-2026-10-trixie-r1` |
-| `railway/trixie/<arch>` | `railway:trixie-r1` |
+| `railway/trixie/<arch>` | `railway:trixie-r2` |
 | `rust/trixie/<arch>` | `rust:1-trixie-r1` |
 
 For an Alpine (musl) Rust or Go binary, build a static executable on the

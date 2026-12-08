@@ -6,10 +6,11 @@ ENV RUSTUP_HOME=/usr/local/rustup \
 
 COPY linux/install-ci.sh /tmp/install-ci.sh
 RUN mkdir -p /opt/node26/bin && ln -s /usr/local/bin/node /opt/node26/bin/node \
-    && sh /tmp/install-ci.sh postgresql-client && rm /tmp/install-ci.sh \
+    && sh /tmp/install-ci.sh postgresql-client cmake && rm /tmp/install-ci.sh \
     && node -e 'if (process.platform !== "linux" || process.versions.node.split(".")[0] !== "26") process.exit(1)' \
     && npm --version \
-    && psql --version
+    && psql --version \
+    && cmake --version
 
 RUN set -eu; \
     curl --proto '=https' --tlsv1.2 -fsS https://sh.rustup.rs -o /tmp/rustup-init.sh; \
@@ -21,9 +22,9 @@ RUN set -eu; \
     /tmp/smoke; \
     rm /tmp/smoke /tmp/smoke.rs
 
-ARG SQLX_CLI_VERSION=0.8.6
+ARG SQLX_CLI_VERSION=0.9.0
 RUN cargo install --locked --version "=${SQLX_CLI_VERSION}" \
-        --no-default-features --features postgres,rustls sqlx-cli \
+        --no-default-features --features postgres,rustls,sqlx-toml sqlx-cli \
     && rm -rf "$CARGO_HOME/registry" \
     && sqlx --version \
     && cargo sqlx --version
