@@ -72,7 +72,7 @@ RUN set -eu; \
     cd /; \
     rm -rf "$work"
 
-ARG RAILWAY_CLI_VERSION=5.75.0
+ARG RAILWAY_CLI_VERSION=5.80.3
 RUN npm install --global "@railway/cli@${RAILWAY_CLI_VERSION}" \
     && railway --version \
     && npm cache clean --force

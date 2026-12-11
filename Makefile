@@ -85,7 +85,7 @@ $(eval $(call linux_image,node26-alpine,node,26,alpine,NODE26_ALPINE_REVISION,NO
 ODIN_TRIXIE_REVISION ?= 1
 $(eval $(call linux_image,odin-trixie,odin,$(ODIN_VERSION),trixie,ODIN_TRIXIE_REVISION,$(odin_BUILD_ARGS)))
 
-RAILWAY_REVISION ?= 4
+RAILWAY_REVISION ?= 5
 $(eval $(call linux_image,railway,railway,,trixie,RAILWAY_REVISION))
 
 RUST_TRIXIE_REVISION ?= 1
